@@ -1,0 +1,12 @@
+ci:
+  - changed-files:
+      - any-glob-to-any-file: [.github/**, justfile, renovate.json]
+docs:
+  - changed-files:
+      - any-glob-to-any-file: [docs/**, '**/*.md']
+data:
+  - changed-files:
+      - any-glob-to-any-file: 'modules/*/data.yaml'
+places:
+  - changed-files:
+      - any-glob-to-any-file: modules/places/**

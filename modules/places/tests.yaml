@@ -1,0 +1,1423 @@
+# Shared test vectors for the places module. Every language must pass all of them.
+# Default function: findPlace.
+- input: MG11
+  expected:
+    code: MG11
+    level: region
+    name: Analamanga
+    parents: []
+  note: a region has no parents
+- input: MG11102
+  expected:
+    code: MG11102
+    level: district
+    name: Antananarivo Avaradrano
+    parents:
+      - code: MG11
+        level: region
+        name: Analamanga
+  note: a district lists its region
+- input: MG11102430
+  expected:
+    code: MG11102430
+    level: commune
+    name: Ankadinandriana
+    parents:
+      - code: MG11
+        level: region
+        name: Analamanga
+      - code: MG11102
+        level: district
+        name: Antananarivo Avaradrano
+  note: a commune lists region and district
+- input: MG11102430001
+  expected:
+    code: MG11102430001
+    level: fokontany
+    name: Ankadinandriana
+    parents:
+      - code: MG11
+        level: region
+        name: Analamanga
+      - code: MG11102
+        level: district
+        name: Antananarivo Avaradrano
+      - code: MG11102430
+        level: commune
+        name: Ankadinandriana
+  note: a fokontany lists its whole chain
+- input: mg11102
+  expected:
+    code: MG11102
+    level: district
+    name: Antananarivo Avaradrano
+    parents:
+      - code: MG11
+        level: region
+        name: Analamanga
+  note: the code is read in any letter case
+- input: ' MG11 '
+  expected:
+    code: MG11
+    level: region
+    name: Analamanga
+    parents: []
+  note: spaces around the code are ignored
+- input: MG99
+  error: UNKNOWN_PLACE
+  note: well formed, but no such region
+- input: MG11102999999
+  error: UNKNOWN_PLACE
+  note: well formed, but no such fokontany
+- input: '11102'
+  error: INVALID_FORMAT
+  note: the MG prefix is required
+- input: MG1110
+  error: INVALID_FORMAT
+  note: length 6 is not the length of any level
+- input: MG11-102
+  error: INVALID_FORMAT
+  note: only letters and digits
+- input: ''
+  error: INVALID_FORMAT
+  note: empty text
+- input: MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM
+  error: INVALID_FORMAT
+  note: longer than maxInputLength
+- input: 11102
+  error: INVALID_TYPE
+  note: not text
+- fn: listPlaces
+  input: null
+  expected:
+    - code: MG11
+      level: region
+      name: Analamanga
+    - code: MG12
+      level: region
+      name: Vakinankaratra
+    - code: MG13
+      level: region
+      name: Itasy
+    - code: MG14
+      level: region
+      name: Bongolava
+    - code: MG21
+      level: region
+      name: Haute Matsiatra
+    - code: MG22
+      level: region
+      name: Amoron I Mania
+    - code: MG24
+      level: region
+      name: Ihorombe
+    - code: MG25
+      level: region
+      name: Atsimo Atsinanana
+    - code: MG26
+      level: region
+      name: Vatovavy
+    - code: MG27
+      level: region
+      name: Fitovinany
+    - code: MG31
+      level: region
+      name: Atsinanana
+    - code: MG32
+      level: region
+      name: Analanjirofo
+    - code: MG33
+      level: region
+      name: Alaotra Mangoro
+    - code: MG34
+      level: region
+      name: Ambatosoa
+    - code: MG41
+      level: region
+      name: Boeny
+    - code: MG42
+      level: region
+      name: Sofia
+    - code: MG43
+      level: region
+      name: Betsiboka
+    - code: MG44
+      level: region
+      name: Melaky
+    - code: MG51
+      level: region
+      name: Atsimo Andrefana
+    - code: MG52
+      level: region
+      name: Androy
+    - code: MG53
+      level: region
+      name: Anosy
+    - code: MG54
+      level: region
+      name: Menabe
+    - code: MG71
+      level: region
+      name: Diana
+    - code: MG72
+      level: region
+      name: Sava
+  note: no parent lists every region
+- fn: listPlaces
+  input: MG11
+  expected:
+    - code: MG11102
+      level: district
+      name: Antananarivo Avaradrano
+    - code: MG11103
+      level: district
+      name: Ambohidratrimo
+    - code: MG11104
+      level: district
+      name: Ankazobe
+    - code: MG11106
+      level: district
+      name: Manjakandriana
+    - code: MG11107
+      level: district
+      name: Anjozorobe
+    - code: MG11115
+      level: district
+      name: Andramasina
+    - code: MG11117
+      level: district
+      name: Antananarivo Atsimondrano
+    - code: MG11118
+      level: district
+      name: 1er Arrondissement
+    - code: MG11119
+      level: district
+      name: 2e Arrondissement
+    - code: MG11120
+      level: district
+      name: 3e Arrondissement
+    - code: MG11121
+      level: district
+      name: 4e Arrondissement
+    - code: MG11122
+      level: district
+      name: 5e Arrondissement
+    - code: MG11123
+      level: district
+      name: 6e Arrondissement
+  note: districts of a region
+- fn: listPlaces
+  input: MG11102
+  expected:
+    - code: MG11102010
+      level: commune
+      name: Alasora
+    - code: MG11102039
+      level: commune
+      name: Ankadikely Ilafy
+    - code: MG11102050
+      level: commune
+      name: Ambohimanambola
+    - code: MG11102079
+      level: commune
+      name: Sabotsy Namehana
+    - code: MG11102099
+      level: commune
+      name: Ambohimangakely
+    - code: MG11102210
+      level: commune
+      name: Manandriana
+    - code: MG11102230
+      level: commune
+      name: Ambohimalaza Miray
+    - code: MG11102279
+      level: commune
+      name: Fiaferana
+    - code: MG11102319
+      level: commune
+      name: Ambohimanga Rova
+    - code: MG11102350
+      level: commune
+      name: Viliahazo
+    - code: MG11102379
+      level: commune
+      name: Talata Volonondry
+    - code: MG11102390
+      level: commune
+      name: Anjeva Gara
+    - code: MG11102410
+      level: commune
+      name: Masindray
+    - code: MG11102430
+      level: commune
+      name: Ankadinandriana
+  note: communes of a district
+- fn: listPlaces
+  input: MG11102430
+  expected:
+    - code: MG11102430001
+      level: fokontany
+      name: Ankadinandriana
+    - code: MG11102430002
+      level: fokontany
+      name: Antanetibe Maromby
+    - code: MG11102430003
+      level: fokontany
+      name: Andranovelona
+    - code: MG11102430004
+      level: fokontany
+      name: Soamonina
+    - code: MG11102430005
+      level: fokontany
+      name: Ambohitsararay
+    - code: MG11102430006
+      level: fokontany
+      name: Andranomonina
+    - code: MG11102430007
+      level: fokontany
+      name: Ambohimahatsinjo
+    - code: MG11102430008
+      level: fokontany
+      name: Antanimarina
+    - code: MG11102430009
+      level: fokontany
+      name: Ampahitrosy
+    - code: MG11102430010
+      level: fokontany
+      name: Andraravola
+    - code: MG11102430011
+      level: fokontany
+      name: Ambohitromby
+    - code: MG11102430012
+      level: fokontany
+      name: Ambohitraina
+    - code: MG11102430013
+      level: fokontany
+      name: Ambohijato
+    - code: MG11102430014
+      level: fokontany
+      name: Fihasinana
+    - code: MG11102430015
+      level: fokontany
+      name: Morarano
+    - code: MG11102430016
+      level: fokontany
+      name: Miorikampoza
+    - code: MG11102430017
+      level: fokontany
+      name: Andriampamaky
+  note: fokontany of a commune
+- fn: listPlaces
+  input: MG11102430001
+  expected: []
+  note: a fokontany has no children
+- fn: listPlaces
+  input: MG99
+  error: UNKNOWN_PLACE
+  note: unknown parent
+- fn: listPlaces
+  input: xyz
+  error: INVALID_FORMAT
+  note: not a code
+- fn: listPlaces
+  input: 5
+  error: INVALID_TYPE
+  note: not text and not null
+- fn: searchPlaces
+  input: avaradrano
+  expected:
+    - code: MG11102
+      level: district
+      name: Antananarivo Avaradrano
+      parents:
+        - code: MG11
+          level: region
+          name: Analamanga
+    - code: MG11103251
+      level: commune
+      name: Manjakavaradrano
+      parents:
+        - code: MG11
+          level: region
+          name: Analamanga
+        - code: MG11103
+          level: district
+          name: Ambohidratrimo
+    - code: MG11103251004
+      level: fokontany
+      name: Manjakavaradrano
+      parents:
+        - code: MG11
+          level: region
+          name: Analamanga
+        - code: MG11103
+          level: district
+          name: Ambohidratrimo
+        - code: MG11103251
+          level: commune
+          name: Manjakavaradrano
+    - code: MG11104230003
+      level: fokontany
+      name: Talata Avaradrano
+      parents:
+        - code: MG11
+          level: region
+          name: Analamanga
+        - code: MG11104
+          level: district
+          name: Ankazobe
+        - code: MG11104230
+          level: commune
+          name: Miantso
+    - code: MG12118070002
+      level: fokontany
+      name: Avaradrano
+      parents:
+        - code: MG12
+          level: region
+          name: Vakinankaratra
+        - code: MG12118
+          level: district
+          name: Antsirabe II
+        - code: MG12118070
+          level: commune
+          name: Antanimandry
+    - code: MG21205071003
+      level: fokontany
+      name: Avaradrano Ambalavaokely
+      parents:
+        - code: MG21
+          level: region
+          name: Haute Matsiatra
+        - code: MG21205
+          level: district
+          name: Ambalavao
+        - code: MG21205071
+          level: commune
+          name: Ambohimandroso
+    - code: MG21219030002
+      level: fokontany
+      name: Laobato Avaradrano
+      parents:
+        - code: MG21
+          level: region
+          name: Haute Matsiatra
+        - code: MG21219
+          level: district
+          name: Ikalamavony
+        - code: MG21219030
+          level: commune
+          name: Mangidy
+    - code: MG21224150002
+      level: fokontany
+      name: Avaradrano Maneva
+      parents:
+        - code: MG21
+          level: region
+          name: Haute Matsiatra
+        - code: MG21224
+          level: district
+          name: Vohibato
+        - code: MG21224150
+          level: commune
+          name: Maneva
+    - code: MG33312111002
+      level: fokontany
+      name: Tanambe Avaradrano
+      parents:
+        - code: MG33
+          level: region
+          name: Alaotra Mangoro
+        - code: MG33312
+          level: district
+          name: Amparafaravola
+        - code: MG33312111
+          level: commune
+          name: Tanambe
+    - code: MG33313031006
+      level: fokontany
+      name: Avaradrano
+      parents:
+        - code: MG33
+          level: region
+          name: Alaotra Mangoro
+        - code: MG33313
+          level: district
+          name: Ambatondrazaka
+        - code: MG33313031
+          level: commune
+          name: Feramanga Nord
+    - code: MG43404172003
+      level: fokontany
+      name: Manjakavaradrano
+      parents:
+        - code: MG43
+          level: region
+          name: Betsiboka
+        - code: MG43404
+          level: district
+          name: Maevatanana
+        - code: MG43404172
+          level: commune
+          name: Mahatsinjo
+    - code: MG51506210019
+      level: fokontany
+      name: Vohipotsy Avaradrano
+      parents:
+        - code: MG51
+          level: region
+          name: Atsimo Andrefana
+        - code: MG51506
+          level: district
+          name: Betioky Atsimo
+        - code: MG51506210
+          level: commune
+          name: Soamanonga
+    - code: MG54509091005
+      level: fokontany
+      name: Ankilizato Avaradrano
+      parents:
+        - code: MG54
+          level: region
+          name: Menabe
+        - code: MG54509
+          level: district
+          name: Mahabo
+        - code: MG54509091
+          level: commune
+          name: Ankilizato
+  note: matches inside names, ordered by code
+- fn: searchPlaces
+  input: AVARADRANO
+  expected:
+    - code: MG11102
+      level: district
+      name: Antananarivo Avaradrano
+      parents:
+        - code: MG11
+          level: region
+          name: Analamanga
+    - code: MG11103251
+      level: commune
+      name: Manjakavaradrano
+      parents:
+        - code: MG11
+          level: region
+          name: Analamanga
+        - code: MG11103
+          level: district
+          name: Ambohidratrimo
+    - code: MG11103251004
+      level: fokontany
+      name: Manjakavaradrano
+      parents:
+        - code: MG11
+          level: region
+          name: Analamanga
+        - code: MG11103
+          level: district
+          name: Ambohidratrimo
+        - code: MG11103251
+          level: commune
+          name: Manjakavaradrano
+    - code: MG11104230003
+      level: fokontany
+      name: Talata Avaradrano
+      parents:
+        - code: MG11
+          level: region
+          name: Analamanga
+        - code: MG11104
+          level: district
+          name: Ankazobe
+        - code: MG11104230
+          level: commune
+          name: Miantso
+    - code: MG12118070002
+      level: fokontany
+      name: Avaradrano
+      parents:
+        - code: MG12
+          level: region
+          name: Vakinankaratra
+        - code: MG12118
+          level: district
+          name: Antsirabe II
+        - code: MG12118070
+          level: commune
+          name: Antanimandry
+    - code: MG21205071003
+      level: fokontany
+      name: Avaradrano Ambalavaokely
+      parents:
+        - code: MG21
+          level: region
+          name: Haute Matsiatra
+        - code: MG21205
+          level: district
+          name: Ambalavao
+        - code: MG21205071
+          level: commune
+          name: Ambohimandroso
+    - code: MG21219030002
+      level: fokontany
+      name: Laobato Avaradrano
+      parents:
+        - code: MG21
+          level: region
+          name: Haute Matsiatra
+        - code: MG21219
+          level: district
+          name: Ikalamavony
+        - code: MG21219030
+          level: commune
+          name: Mangidy
+    - code: MG21224150002
+      level: fokontany
+      name: Avaradrano Maneva
+      parents:
+        - code: MG21
+          level: region
+          name: Haute Matsiatra
+        - code: MG21224
+          level: district
+          name: Vohibato
+        - code: MG21224150
+          level: commune
+          name: Maneva
+    - code: MG33312111002
+      level: fokontany
+      name: Tanambe Avaradrano
+      parents:
+        - code: MG33
+          level: region
+          name: Alaotra Mangoro
+        - code: MG33312
+          level: district
+          name: Amparafaravola
+        - code: MG33312111
+          level: commune
+          name: Tanambe
+    - code: MG33313031006
+      level: fokontany
+      name: Avaradrano
+      parents:
+        - code: MG33
+          level: region
+          name: Alaotra Mangoro
+        - code: MG33313
+          level: district
+          name: Ambatondrazaka
+        - code: MG33313031
+          level: commune
+          name: Feramanga Nord
+    - code: MG43404172003
+      level: fokontany
+      name: Manjakavaradrano
+      parents:
+        - code: MG43
+          level: region
+          name: Betsiboka
+        - code: MG43404
+          level: district
+          name: Maevatanana
+        - code: MG43404172
+          level: commune
+          name: Mahatsinjo
+    - code: MG51506210019
+      level: fokontany
+      name: Vohipotsy Avaradrano
+      parents:
+        - code: MG51
+          level: region
+          name: Atsimo Andrefana
+        - code: MG51506
+          level: district
+          name: Betioky Atsimo
+        - code: MG51506210
+          level: commune
+          name: Soamanonga
+    - code: MG54509091005
+      level: fokontany
+      name: Ankilizato Avaradrano
+      parents:
+        - code: MG54
+          level: region
+          name: Menabe
+        - code: MG54509
+          level: district
+          name: Mahabo
+        - code: MG54509091
+          level: commune
+          name: Ankilizato
+  note: case is ignored
+- fn: searchPlaces
+  input: avaradrano
+  args:
+    - district
+  expected:
+    - code: MG11102
+      level: district
+      name: Antananarivo Avaradrano
+      parents:
+        - code: MG11
+          level: region
+          name: Analamanga
+  note: one level only
+- fn: searchPlaces
+  input: 1er arrondissement
+  expected:
+    - code: MG11118
+      level: district
+      name: 1er Arrondissement
+      parents:
+        - code: MG11
+          level: region
+          name: Analamanga
+    - code: MG11118001
+      level: commune
+      name: 1er Arrondissement
+      parents:
+        - code: MG11
+          level: region
+          name: Analamanga
+        - code: MG11118
+          level: district
+          name: 1er Arrondissement
+  note: digits and words match
+- fn: searchPlaces
+  input: ankadinandriana
+  args:
+    - commune
+  expected:
+    - code: MG11102430
+      level: commune
+      name: Ankadinandriana
+      parents:
+        - code: MG11
+          level: region
+          name: Analamanga
+        - code: MG11102
+          level: district
+          name: Antananarivo Avaradrano
+  note: level filter on communes
+- fn: searchPlaces
+  input: zzzz
+  expected: []
+  note: nothing found is an empty list, not an error
+- fn: searchPlaces
+  input: ''
+  error: INVALID_FORMAT
+  note: empty text
+- fn: searchPlaces
+  input: a
+  error: INVALID_FORMAT
+  note: shorter than minSearchLength
+- fn: searchPlaces
+  input: avaradrano
+  args:
+    - town
+  error: INVALID_FORMAT
+  note: unknown level
+- fn: searchPlaces
+  input: 7
+  error: INVALID_TYPE
+  note: not text
+- fn: searchPlaces
+  input: tanambao
+  expected:
+    - code: MG11102099001
+      level: fokontany
+      name: Antanambao
+      parents:
+        - code: MG11
+          level: region
+          name: Analamanga
+        - code: MG11102
+          level: district
+          name: Antananarivo Avaradrano
+        - code: MG11102099
+          level: commune
+          name: Ambohimangakely
+    - code: MG11102379023
+      level: fokontany
+      name: Antanambao
+      parents:
+        - code: MG11
+          level: region
+          name: Analamanga
+        - code: MG11102
+          level: district
+          name: Antananarivo Avaradrano
+        - code: MG11102379
+          level: commune
+          name: Talata Volonondry
+    - code: MG11103111002
+      level: fokontany
+      name: Andafiavaratra Tanambao
+      parents:
+        - code: MG11
+          level: region
+          name: Analamanga
+        - code: MG11103
+          level: district
+          name: Ambohidratrimo
+        - code: MG11103111
+          level: commune
+          name: Ivato Firaisana
+    - code: MG11103370002
+      level: fokontany
+      name: Antanambao
+      parents:
+        - code: MG11
+          level: region
+          name: Analamanga
+        - code: MG11103
+          level: district
+          name: Ambohidratrimo
+        - code: MG11103370
+          level: commune
+          name: Ambohipihaonana
+    - code: MG11107130002
+      level: fokontany
+      name: Antanambao
+      parents:
+        - code: MG11
+          level: region
+          name: Analamanga
+        - code: MG11107
+          level: district
+          name: Anjozorobe
+        - code: MG11107130
+          level: commune
+          name: Ambohimanarina Marovazaha
+    - code: MG11115071002
+      level: fokontany
+      name: Antanambao
+      parents:
+        - code: MG11
+          level: region
+          name: Analamanga
+        - code: MG11115
+          level: district
+          name: Andramasina
+        - code: MG11115071
+          level: commune
+          name: Alatsinainy Bakaro
+    - code: MG12108001007
+      level: fokontany
+      name: Antanambao
+      parents:
+        - code: MG12
+          level: region
+          name: Vakinankaratra
+        - code: MG12108
+          level: district
+          name: Antsirabe I
+        - code: MG12108001
+          level: commune
+          name: Antsenakely Andraikiba
+    - code: MG12109090004
+      level: fokontany
+      name: Antanambao
+      parents:
+        - code: MG12
+          level: region
+          name: Vakinankaratra
+        - code: MG12109
+          level: district
+          name: Betafo
+        - code: MG12109090
+          level: commune
+          name: Antsoso
+    - code: MG12109250006
+      level: fokontany
+      name: Antanambao
+      parents:
+        - code: MG12
+          level: region
+          name: Vakinankaratra
+        - code: MG12109
+          level: district
+          name: Betafo
+        - code: MG12109250
+          level: commune
+          name: Ambohimanambola
+    - code: MG12114010054
+      level: fokontany
+      name: Antanambao
+      parents:
+        - code: MG12
+          level: region
+          name: Vakinankaratra
+        - code: MG12114
+          level: district
+          name: Antanifotsy
+        - code: MG12114010
+          level: commune
+          name: Antanifotsy
+    - code: MG12118150004
+      level: fokontany
+      name: Antanambao
+      parents:
+        - code: MG12
+          level: region
+          name: Vakinankaratra
+        - code: MG12118
+          level: district
+          name: Antsirabe II
+        - code: MG12118150
+          level: commune
+          name: Ambohimiarivo
+    - code: MG12118370
+      level: commune
+      name: Antanambao
+      parents:
+        - code: MG12
+          level: region
+          name: Vakinankaratra
+        - code: MG12118
+          level: district
+          name: Antsirabe II
+    - code: MG12120010006
+      level: fokontany
+      name: Antanambao Manerinerina
+      parents:
+        - code: MG12
+          level: region
+          name: Vakinankaratra
+        - code: MG12120
+          level: district
+          name: Mandoto
+        - code: MG12120010
+          level: commune
+          name: Mandoto
+    - code: MG12120050
+      level: commune
+      name: Antanambao Ambary
+      parents:
+        - code: MG12
+          level: region
+          name: Vakinankaratra
+        - code: MG12120
+          level: district
+          name: Mandoto
+    - code: MG12120050001
+      level: fokontany
+      name: Antanambao Ambary
+      parents:
+        - code: MG12
+          level: region
+          name: Vakinankaratra
+        - code: MG12120
+          level: district
+          name: Mandoto
+        - code: MG12120050
+          level: commune
+          name: Antanambao Ambary
+    - code: MG13105130014
+      level: fokontany
+      name: Antanambao
+      parents:
+        - code: MG13
+          level: region
+          name: Itasy
+        - code: MG13105
+          level: district
+          name: Arivonimamo
+        - code: MG13105130
+          level: commune
+          name: Imerintsiatosika
+    - code: MG13112010004
+      level: fokontany
+      name: Antanambao Avaratra
+      parents:
+        - code: MG13
+          level: region
+          name: Itasy
+        - code: MG13112
+          level: district
+          name: Miarinarivo
+        - code: MG13112010
+          level: commune
+          name: Miarinarivo I
+    - code: MG13112010005
+      level: fokontany
+      name: Antanambao Atsimo
+      parents:
+        - code: MG13
+          level: region
+          name: Itasy
+        - code: MG13112
+          level: district
+          name: Miarinarivo
+        - code: MG13112010
+          level: commune
+          name: Miarinarivo I
+    - code: MG14111070006
+      level: fokontany
+      name: Mandrosoa Antanambao
+      parents:
+        - code: MG14
+          level: region
+          name: Bongolava
+        - code: MG14111
+          level: district
+          name: Tsiroanomandidy
+        - code: MG14111070
+          level: commune
+          name: Bevato
+    - code: MG14119071007
+      level: fokontany
+      name: Antanambao
+      parents:
+        - code: MG14
+          level: region
+          name: Bongolava
+        - code: MG14119
+          level: district
+          name: Fenoarivobe
+        - code: MG14119071
+          level: commune
+          name: Ambohitromby
+    - code: MG21201002010
+      level: fokontany
+      name: Tanambao
+      parents:
+        - code: MG21
+          level: region
+          name: Haute Matsiatra
+        - code: MG21201
+          level: district
+          name: Fianarantsoa I
+        - code: MG21201002
+          level: commune
+          name: Tanana Ambany
+    - code: MG21205072004
+      level: fokontany
+      name: Tanambao Tsiakary
+      parents:
+        - code: MG21
+          level: region
+          name: Haute Matsiatra
+        - code: MG21205
+          level: district
+          name: Ambalavao
+        - code: MG21205072
+          level: commune
+          name: Andrainjato
+    - code: MG21219070004
+      level: fokontany
+      name: Tanambao
+      parents:
+        - code: MG21
+          level: region
+          name: Haute Matsiatra
+        - code: MG21219
+          level: district
+          name: Ikalamavony
+        - code: MG21219070
+          level: commune
+          name: Ambatomainty
+    - code: MG22202130008
+      level: fokontany
+      name: Antanambao
+      parents:
+        - code: MG22
+          level: region
+          name: Amoron I Mania
+        - code: MG22202
+          level: district
+          name: Ambatofinandrahana
+        - code: MG22202130
+          level: commune
+          name: Amborompotsy
+    - code: MG22203250002
+      level: fokontany
+      name: Antanambao
+      parents:
+        - code: MG22
+          level: region
+          name: Amoron I Mania
+        - code: MG22203
+          level: district
+          name: Ambositra
+        - code: MG22203250
+          level: commune
+          name: Ambalamanakana
+    - code: MG22203551012
+      level: fokontany
+      name: Tanambao
+      parents:
+        - code: MG22
+          level: region
+          name: Amoron I Mania
+        - code: MG22203
+          level: district
+          name: Ambositra
+        - code: MG22203551
+          level: commune
+          name: Ambinanindrano
+    - code: MG22204090019
+      level: fokontany
+      name: Antanambao Firaisana
+      parents:
+        - code: MG22
+          level: region
+          name: Amoron I Mania
+        - code: MG22204
+          level: district
+          name: Fandriana
+        - code: MG22204090
+          level: commune
+          name: Tsarazaza
+    - code: MG22204191012
+      level: fokontany
+      name: Antanambao Lavenona
+      parents:
+        - code: MG22
+          level: region
+          name: Amoron I Mania
+        - code: MG22204
+          level: district
+          name: Fandriana
+        - code: MG22204191
+          level: commune
+          name: Miarinavaratra
+    - code: MG22223030010
+      level: fokontany
+      name: Tanambao
+      parents:
+        - code: MG22
+          level: region
+          name: Amoron I Mania
+        - code: MG22223
+          level: district
+          name: Manandriana
+        - code: MG22223030
+          level: commune
+          name: Ambohimahazo
+    - code: MG24216010001
+      level: fokontany
+      name: Tanambao
+      parents:
+        - code: MG24
+          level: region
+          name: Ihorombe
+        - code: MG24216
+          level: district
+          name: Ihosy
+        - code: MG24216010
+          level: commune
+          name: Ihosy
+    - code: MG24216152005
+      level: fokontany
+      name: Tanambao
+      parents:
+        - code: MG24
+          level: region
+          name: Ihorombe
+        - code: MG24216
+          level: district
+          name: Ihosy
+        - code: MG24216152
+          level: commune
+          name: Antsoha
+    - code: MG24218030010
+      level: fokontany
+      name: Antanambao
+      parents:
+        - code: MG24
+          level: region
+          name: Ihorombe
+        - code: MG24218
+          level: district
+          name: Ivohibe
+        - code: MG24218030
+          level: commune
+          name: Antambohobe
+    - code: MG25213010012
+      level: fokontany
+      name: Tanambao
+      parents:
+        - code: MG25
+          level: region
+          name: Atsimo Atsinanana
+        - code: MG25213
+          level: district
+          name: Farafangana
+        - code: MG25213010
+          level: commune
+          name: Farafangana
+    - code: MG25213190006
+      level: fokontany
+      name: Tanambao
+      parents:
+        - code: MG25
+          level: region
+          name: Atsimo Atsinanana
+        - code: MG25213
+          level: district
+          name: Farafangana
+        - code: MG25213190
+          level: commune
+          name: Amporoforo
+    - code: MG25213390015
+      level: fokontany
+      name: Tanambao
+      parents:
+        - code: MG25
+          level: region
+          name: Atsimo Atsinanana
+        - code: MG25213
+          level: district
+          name: Farafangana
+        - code: MG25213390
+          level: commune
+          name: Etrotroka Atsimo
+    - code: MG25214132006
+      level: fokontany
+      name: Tanambao II
+      parents:
+        - code: MG25
+          level: region
+          name: Atsimo Atsinanana
+        - code: MG25214
+          level: district
+          name: Vangaindrano
+        - code: MG25214132
+          level: commune
+          name: Ampataka
+    - code: MG25214190005
+      level: fokontany
+      name: Tanambao Matirano
+      parents:
+        - code: MG25
+          level: region
+          name: Atsimo Atsinanana
+        - code: MG25214
+          level: district
+          name: Vangaindrano
+        - code: MG25214190
+          level: commune
+          name: Ranomena
+    - code: MG25214311005
+      level: fokontany
+      name: Tanambao
+      parents:
+        - code: MG25
+          level: region
+          name: Atsimo Atsinanana
+        - code: MG25214
+          level: district
+          name: Vangaindrano
+        - code: MG25214311
+          level: commune
+          name: Isahara
+    - code: MG25217191003
+      level: fokontany
+      name: Tanambao
+      parents:
+        - code: MG25
+          level: region
+          name: Atsimo Atsinanana
+        - code: MG25217
+          level: district
+          name: Vondrozo
+        - code: MG25217191
+          level: commune
+          name: Moroteza
+    - code: MG26206190006
+      level: fokontany
+      name: Tanambao Ouest
+      parents:
+        - code: MG26
+          level: region
+          name: Vatovavy
+        - code: MG26206
+          level: district
+          name: Ifanadiana
+        - code: MG26206190
+          level: commune
+          name: Maroharatra
+    - code: MG26207010001
+      level: fokontany
+      name: Tanambao V
+      parents:
+        - code: MG26
+          level: region
+          name: Vatovavy
+        - code: MG26207
+          level: district
+          name: Nosy-Varika
+        - code: MG26207010
+          level: commune
+          name: Nosy Varika
+    - code: MG26207010019
+      level: fokontany
+      name: Tanambao Berano
+      parents:
+        - code: MG26
+          level: region
+          name: Vatovavy
+        - code: MG26207
+          level: district
+          name: Nosy-Varika
+        - code: MG26207010
+          level: commune
+          name: Nosy Varika
+    - code: MG26207011004
+      level: fokontany
+      name: Antanambao I
+      parents:
+        - code: MG26
+          level: region
+          name: Vatovavy
+        - code: MG26207
+          level: district
+          name: Nosy-Varika
+        - code: MG26207011
+          level: commune
+          name: Fanivelona
+    - code: MG26207052011
+      level: fokontany
+      name: Tanambao Sahafony
+      parents:
+        - code: MG26
+          level: region
+          name: Vatovavy
+        - code: MG26207
+          level: district
+          name: Nosy-Varika
+        - code: MG26207052
+          level: commune
+          name: Ambodirian'i Sahafary
+    - code: MG26207111015
+      level: fokontany
+      name: Tanambao I
+      parents:
+        - code: MG26
+          level: region
+          name: Vatovavy
+        - code: MG26207
+          level: district
+          name: Nosy-Varika
+        - code: MG26207111
+          level: commune
+          name: Vohitrandriana
+    - code: MG26207151007
+      level: fokontany
+      name: Antanambao I
+      parents:
+        - code: MG26
+          level: region
+          name: Vatovavy
+        - code: MG26207
+          level: district
+          name: Nosy-Varika
+        - code: MG26207151
+          level: commune
+          name: Ambodilafa
+    - code: MG26207172
+      level: commune
+      name: Antanambao
+      parents:
+        - code: MG26
+          level: region
+          name: Vatovavy
+        - code: MG26207
+          level: district
+          name: Nosy-Varika
+    - code: MG26207172001
+      level: fokontany
+      name: Antanambao
+      parents:
+        - code: MG26
+          level: region
+          name: Vatovavy
+        - code: MG26207
+          level: district
+          name: Nosy-Varika
+        - code: MG26207172
+          level: commune
+          name: Antanambao
+    - code: MG26207192005
+      level: fokontany
+      name: Antanambao I
+      parents:
+        - code: MG26
+          level: region
+          name: Vatovavy
+        - code: MG26207
+          level: district
+          name: Nosy-Varika
+        - code: MG26207192
+          level: commune
+          name: Ambodiara
+    - code: MG26209010006
+      level: fokontany
+      name: Tanambao
+      parents:
+        - code: MG26
+          level: region
+          name: Vatovavy
+        - code: MG26209
+          level: district
+          name: Mananjary
+        - code: MG26209010
+          level: commune
+          name: Mananjary
+  note: capped at maxSearchResults (50 here)
+- fn: searchPlaces
+  input: ANKADINANDRIANÀ
+  expected:
+    - code: MG11102430
+      level: commune
+      name: Ankadinandriana
+      parents:
+        - code: MG11
+          level: region
+          name: Analamanga
+        - code: MG11102
+          level: district
+          name: Antananarivo Avaradrano
+    - code: MG11102430001
+      level: fokontany
+      name: Ankadinandriana
+      parents:
+        - code: MG11
+          level: region
+          name: Analamanga
+        - code: MG11102
+          level: district
+          name: Antananarivo Avaradrano
+        - code: MG11102430
+          level: commune
+          name: Ankadinandriana
+    - code: MG11117190005
+      level: fokontany
+      name: Ankadinandriana
+      parents:
+        - code: MG11
+          level: region
+          name: Analamanga
+        - code: MG11117
+          level: district
+          name: Antananarivo Atsimondrano
+        - code: MG11117190
+          level: commune
+          name: Ankaraobato
+    - code: MG14111070004
+      level: fokontany
+      name: Ankadinandriana
+      parents:
+        - code: MG14
+          level: region
+          name: Bongolava
+        - code: MG14111
+          level: district
+          name: Tsiroanomandidy
+        - code: MG14111070
+          level: commune
+          name: Bevato
+  note: accents and case are ignored

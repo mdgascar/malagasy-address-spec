@@ -1,0 +1,143 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/mdgascar/malagasy-address-spec/modules/places/schema.json",
+  "title": "Madagascar administrative divisions",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "source",
+    "checked",
+    "license",
+    "codePrefix",
+    "limits",
+    "codeLengths",
+    "regions",
+    "districts",
+    "communes",
+    "fokontany"
+  ],
+  "$defs": {
+    "place": {
+      "type": "array",
+      "prefixItems": [
+        {
+          "type": "string",
+          "pattern": "^MG[0-9]+$"
+        },
+        {
+          "type": "string",
+          "minLength": 1
+        }
+      ],
+      "items": false,
+      "minItems": 2
+    },
+    "places": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/place"
+      }
+    },
+    "fokontanyOfCommune": {
+      "oneOf": [
+        {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        {
+          "type": "object",
+          "minProperties": 1,
+          "propertyNames": {
+            "pattern": "^[0-9]{3}$"
+          },
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      ]
+    }
+  },
+  "properties": {
+    "source": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https://"
+    },
+    "checked": {
+      "type": "string",
+      "format": "date"
+    },
+    "license": {
+      "type": "string"
+    },
+    "codePrefix": {
+      "type": "string"
+    },
+    "limits": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["maxInputLength", "minSearchLength", "maxSearchResults"],
+      "properties": {
+        "maxInputLength": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "minSearchLength": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "maxSearchResults": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "codeLengths": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["region", "district", "commune", "fokontany"],
+      "properties": {
+        "region": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "district": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "commune": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "fokontany": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "regions": {
+      "$ref": "#/$defs/places"
+    },
+    "districts": {
+      "$ref": "#/$defs/places"
+    },
+    "communes": {
+      "$ref": "#/$defs/places"
+    },
+    "fokontany": {
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^MG[0-9]+$"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/fokontanyOfCommune"
+      }
+    }
+  }
+}

@@ -1,0 +1,18 @@
+# Error codes shared by every language. `messages` are for end users (a form field), by locale;
+# the Malagasy wording is still to be given by the project lead. Codegen turns this list into native constants.
+# Tests reference these codes in `error:`; the validator rejects unknown codes.
+- code: INVALID_TYPE
+  description: The input is not of the accepted type (for example a string or a non-integer where an integer is expected).
+  messages:
+    en: 'This value has the wrong type.'
+    fr: "Cette valeur n'a pas le bon type."
+- code: INVALID_FORMAT
+  description: The input text cannot be read as a value of this module (wrong characters or wrong length).
+  messages:
+    en: 'This value is not written in a format we can read.'
+    fr: "Cette valeur n'est pas écrite dans un format lisible."
+- code: UNKNOWN_PLACE
+  description: The code or name is well formed but matches no region, district, commune or fokontany in the list of divisions.
+  messages:
+    en: 'This place is not in the list of Madagascar divisions.'
+    fr: 'Ce lieu ne figure pas dans la liste des divisions de Madagascar.'

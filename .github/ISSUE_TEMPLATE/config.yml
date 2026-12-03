@@ -1,0 +1,14 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Bug in the JavaScript packages
+    url: https://github.com/mdgascar/malagasy-address-js/issues/new/choose
+    about: Wrong output or a crash in @mdgascar/* on npm.
+  - name: Bug in the PHP package
+    url: https://github.com/mdgascar/malagasy-address-php/issues/new/choose
+    about: Wrong output or a crash in mdgascar/malagasy-address on Packagist.
+  - name: Question or idea
+    url: https://github.com/mdgascar/malagasy-address-spec/discussions
+    about: Ask questions and discuss ideas in Discussions, so issues stay for actionable work.
+  - name: Security vulnerability
+    url: https://github.com/mdgascar/malagasy-address-spec/security/advisories/new
+    about: Report security issues privately, never in a public issue.
