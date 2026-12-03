@@ -70,11 +70,9 @@ the region down to its direct parent. `level` is `region`, `district`, `commune`
 - CENI, number of voters per fokontany on 2023-08-01 (<https://www.ceni-madagascar.mg/wp-content/uploads/2023/08/NOMBRE-DES-ELECTEURS-PAR-FOKONTANY-DU-01-AOUT-2023.pdf>,
   checked 2026-12-03): 22 regions, 116 districts, 1 653 communes and 19 340 fokontany, names only
   and no codes. It is an electoral register, not a list of divisions, and it predates the region
-  Ambatosoa. Only 10 822 of the 17 465 COD-AB name paths appear in it, partly because of renamed
-  divisions (`Antananarivo I` to `VI` against `1er` to `6e Arrondissement`). The 1 875 fokontany
+  Ambatosoa. Only 10 822 of the 17 465 COD-AB name paths appear in it, partly because the same
+  names are spelled differently (Roman numerals against ordinals, for example). The 1 875 fokontany
   difference is open: COD-AB may be incomplete, or the two may count differently.
-- The public project `julkwel/madagascar-map-api` publishes a similar names-only list (19 360 rows)
-  and district postal codes, without a licence and without sources. Its data is not used.
 
 ## Recorded decisions
 
