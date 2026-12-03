@@ -9,6 +9,7 @@
     "checked",
     "license",
     "codePrefix",
+    "pathSeparator",
     "limits",
     "codeLengths",
     "regions",
@@ -78,6 +79,10 @@
     },
     "codePrefix": {
       "type": "string"
+    },
+    "pathSeparator": {
+      "type": "string",
+      "minLength": 1
     },
     "limits": {
       "type": "object",

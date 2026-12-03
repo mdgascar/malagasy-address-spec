@@ -9,11 +9,15 @@ Every language port provides each function below, named the way its language doe
 comes in the three parser forms (`parse` throws, `safeParse` returns the value or the error code,
 `tryParse` returns the value or nothing).
 
-| Function       | Does                                                | JavaScript                   | PHP                             |
-| -------------- | --------------------------------------------------- | ---------------------------- | ------------------------------- |
-| `findPlace`    | Code → the place and its parents, or throws         | `findPlace(code)`            | `Places::find($code)`           |
-| `listPlaces`   | Parent code, or nothing → the places directly below | `listPlaces(parentCode?)`    | `Places::list($parentCode)`     |
-| `searchPlaces` | Name text → places whose name contains it, by code  | `searchPlaces(text, level?)` | `Places::search($text, $level)` |
+| Function       | Does                                                        | JavaScript                     | PHP                               |
+| -------------- | ----------------------------------------------------------- | ------------------------------ | --------------------------------- |
+| `findPlace`    | Code → the place and its parents, or throws                 | `findPlace(code)`              | `Places::find($code)`             |
+| `listPlaces`   | Parent code, or nothing → the places directly below         | `listPlaces(parentCode?)`      | `Places::list($parentCode)`       |
+| `searchPlaces` | Name text → places whose name contains it, best match first | `searchPlaces(text, options?)` | `Places::search($text, $options)` |
+| `formatPlace`  | Code → the name and its parents in one line                 | `formatPlace(code)`            | `Places::format($code)`           |
+
+`searchPlaces` options are `{ level?, within? }` (PHP: an array with the same keys): `level` keeps
+one level, `within` keeps the places below a code.
 
 `listPlaces` and `searchPlaces` have a `safe` form (returns the value or the error code) and a `try`
 form (returns the value or nothing) as well: `safeListPlaces`, `tryListPlaces`, `safeSearchPlaces`,
@@ -33,8 +37,10 @@ the region down to its direct parent. `level` is `region`, `district`, `commune`
 3. **`listPlaces` with no parent** returns the regions. A fokontany has no children: the result is
    an empty list.
 4. **Searching** folds both sides: case, accents, and `-`, `'`, `.`, `/`, `(`, `)` read as a space.
-   A place matches when the folded name contains the folded text. Results come in code order, at
-   most `maxSearchResults`. Nothing found is an empty list, not an error.
+   A place matches when the folded name contains the folded text. Matches are ranked: the name
+   equals the text, then the name starts with it, then the text starts a word of the name, then the
+   text is found elsewhere in the name. Inside a rank the shorter name comes first, then the lower
+   code. The first `maxSearchResults` are returned. Nothing found is an empty list, not an error.
 5. **Limits** (in `data.yaml`): text of at most `maxInputLength` characters, counted as Unicode
    code points (not bytes, not UTF-16 units); a search text of at
    least `minSearchLength` characters. An unknown `level` is `INVALID_FORMAT`.
@@ -46,14 +52,23 @@ the region down to its direct parent. `level` is `region`, `district`, `commune`
    regions it reads, with the same functions on the result.
 7. **Names are kept as published.** Many fokontany share a name (`Tanambao`); the code is the
    identity, never the name.
+8. **Search options.** `options` is an object with the keys `level` and `within`; any other key is
+   `INVALID_FORMAT`, and a value that is not an object is `INVALID_TYPE`. `within` is a place code,
+   read the way `findPlace` reads it, and keeps only the places below it: a place is not below
+   itself, and a level that is not below the code finds nothing, which is an empty list. A code
+   that is not text is `INVALID_TYPE`, a badly formed one `INVALID_FORMAT`, an unknown one
+   `UNKNOWN_PLACE`. `level` and `within` combine.
+9. **`formatPlace`** writes the name of the place, then the name of each parent up to the region,
+   joined by `pathSeparator` (in `data.yaml`): `Antananarivo Avaradrano, Analamanga`. Its errors
+   are those of `findPlace`.
 
 ## Errors
 
-| Input                                        | Code             |
-| -------------------------------------------- | ---------------- |
-| Not text (and not nothing, for `listPlaces`) | `INVALID_TYPE`   |
-| Empty, too long, wrong shape, unknown level  | `INVALID_FORMAT` |
-| Well formed code that is not in the list     | `UNKNOWN_PLACE`  |
+| Input                                                 | Code             |
+| ----------------------------------------------------- | ---------------- |
+| Not text (and not nothing, for `listPlaces`)          | `INVALID_TYPE`   |
+| Empty, too long, wrong shape, unknown level or option | `INVALID_FORMAT` |
+| Well formed code that is not in the list              | `UNKNOWN_PLACE`  |
 
 ## Sources
 

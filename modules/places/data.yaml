@@ -5,6 +5,7 @@ source: https://data.humdata.org/dataset/cod-ab-mdg
 checked: 2026-12-03
 license: CC BY-IGO
 codePrefix: MG
+pathSeparator: ', '
 limits:
   maxInputLength: 100
   minSearchLength: 2
