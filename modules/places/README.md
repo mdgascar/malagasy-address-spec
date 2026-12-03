@@ -9,15 +9,16 @@ Every language port provides each function below, named the way its language doe
 comes in the three parser forms (`parse` throws, `safeParse` returns the value or the error code,
 `tryParse` returns the value or nothing).
 
-| Function       | Does                                                        | JavaScript                     | PHP                               |
-| -------------- | ----------------------------------------------------------- | ------------------------------ | --------------------------------- |
-| `findPlace`    | Code → the place and its parents, or throws                 | `findPlace(code)`              | `Places::find($code)`             |
-| `listPlaces`   | Parent code, or nothing → the places directly below         | `listPlaces(parentCode?)`      | `Places::list($parentCode)`       |
-| `searchPlaces` | Name text → places whose name contains it, best match first | `searchPlaces(text, options?)` | `Places::search($text, $options)` |
-| `formatPlace`  | Code → the name and its parents in one line                 | `formatPlace(code)`            | `Places::format($code)`           |
+| Function       | Does                                                        | JavaScript                     | PHP                                      |
+| -------------- | ----------------------------------------------------------- | ------------------------------ | ---------------------------------------- |
+| `findPlace`    | Code → the place and its parents, or throws                 | `findPlace(code)`              | `Places::find($code)`                    |
+| `listPlaces`   | Parent code, or nothing → the places directly below         | `listPlaces(parentCode?)`      | `Places::list($parentCode)`              |
+| `searchPlaces` | Name text → places whose name contains it, best match first | `searchPlaces(text, options?)` | `Places::search($text, $level, $within)` |
+| `formatPlace`  | Code → the name and its parents in one line                 | `formatPlace(code)`            | `Places::format($code)`                  |
 
-`searchPlaces` options are `{ level?, within? }` (PHP: an array with the same keys): `level` keeps
-one level, `within` keeps the places below a code.
+`searchPlaces` options are `{ level?, within? }`. PHP takes them as the typed arguments `$level`
+(a `PlaceLevel`) and `$within` (a code): `level` keeps one level, `within` keeps the places below a
+code.
 
 A place is `{ code, level, name }`; `findPlace` and `searchPlaces` add `parents`, the chain from
 the region down to its direct parent. `level` is `region`, `district`, `commune` or `fokontany`.
@@ -49,7 +50,8 @@ the region down to its direct parent. `level` is `region`, `district`, `commune`
 7. **Names are kept as published.** Many fokontany share a name (`Tanambao`); the code is the
    identity, never the name.
 8. **Search options.** `options` is an object with the keys `level` and `within`; any other key is
-   `INVALID_FORMAT`, and a value that is not an object is `INVALID_TYPE`. `within` is a place code,
+   `INVALID_FORMAT`, and a value that is not an object is `INVALID_TYPE`. A language with typed
+   arguments, such as PHP, has no unknown option or level to reject. `within` is a place code,
    read the way `findPlace` reads it, and keeps only the places below it: a place is not below
    itself, and a level that is not below the code finds nothing, which is an empty list. A code
    that is not text is `INVALID_TYPE`, a badly formed one `INVALID_FORMAT`, an unknown one
