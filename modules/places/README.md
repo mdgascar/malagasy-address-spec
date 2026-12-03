@@ -35,7 +35,8 @@ the region down to its direct parent. `level` is `region`, `district`, `commune`
 4. **Searching** folds both sides: case, accents, and `-`, `'`, `.`, `/`, `(`, `)` read as a space.
    A place matches when the folded name contains the folded text. Results come in code order, at
    most `maxSearchResults`. Nothing found is an empty list, not an error.
-5. **Limits** (in `data.yaml`): text of at most `maxInputLength` characters; a search text of at
+5. **Limits** (in `data.yaml`): text of at most `maxInputLength` characters, counted as Unicode
+   code points (not bytes, not UTF-16 units); a search text of at
    least `minSearchLength` characters. An unknown `level` is `INVALID_FORMAT`.
 6. **Storage.** `data.yaml` writes regions, districts and communes as `[code, name]` and the fokontany
    per commune: a list of names is numbered `001`, `002`, ... and a map gives the numbers when

@@ -1421,3 +1421,11 @@
           level: commune
           name: Bevato
   note: accents and case are ignored
+- fn: searchPlaces
+  input: 'éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé'
+  expected: []
+  note: 60 accented letters are 120 bytes, but 60 characters, so the length limit is not reached
+- fn: searchPlaces
+  input: 'ééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé'
+  error: INVALID_FORMAT
+  note: 101 characters are one over maxInputLength, whatever their size in bytes
