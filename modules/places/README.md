@@ -19,10 +19,6 @@ comes in the three parser forms (`parse` throws, `safeParse` returns the value o
 `searchPlaces` options are `{ level?, within? }` (PHP: an array with the same keys): `level` keeps
 one level, `within` keeps the places below a code.
 
-`listPlaces` and `searchPlaces` have a `safe` form (returns the value or the error code) and a `try`
-form (returns the value or nothing) as well: `safeListPlaces`, `tryListPlaces`, `safeSearchPlaces`,
-`trySearchPlaces` (PHP: `Places::safeList`, `tryList`, `safeSearch`, `trySearch`).
-
 A place is `{ code, level, name }`; `findPlace` and `searchPlaces` add `parents`, the chain from
 the region down to its direct parent. `level` is `region`, `district`, `commune` or `fokontany`.
 
