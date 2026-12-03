@@ -16,3 +16,8 @@
   messages:
     en: 'This place is not in the list of Madagascar divisions.'
     fr: 'Ce lieu ne figure pas dans la liste des divisions de Madagascar.'
+- code: OUT_OF_RANGE
+  description: A latitude or longitude is outside its range, or the point is outside Madagascar.
+  messages:
+    en: 'This value is outside the allowed range.'
+    fr: 'Cette valeur est hors des limites autorisées.'

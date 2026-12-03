@@ -9,16 +9,22 @@ Every language port provides each function below, named the way its language doe
 comes in the three parser forms (`parse` throws, `safeParse` returns the value or the error code,
 `tryParse` returns the value or nothing).
 
-| Function       | Does                                                        | JavaScript                     | PHP                                      |
-| -------------- | ----------------------------------------------------------- | ------------------------------ | ---------------------------------------- |
-| `findPlace`    | Code → the place and its parents, or throws                 | `findPlace(code)`              | `Places::find($code)`                    |
-| `listPlaces`   | Parent code, or nothing → the places directly below         | `listPlaces(parentCode?)`      | `Places::list($parentCode)`              |
-| `searchPlaces` | Name text → places whose name contains it, best match first | `searchPlaces(text, options?)` | `Places::search($text, $level, $within)` |
-| `formatPlace`  | Code → the name and its parents in one line                 | `formatPlace(code)`            | `Places::format($code)`                  |
+| Function          | Does                                                          | JavaScript                                 | PHP                                              |
+| ----------------- | ------------------------------------------------------------- | ------------------------------------------ | ------------------------------------------------ |
+| `findPlace`       | Code → the place and its parents, or throws                   | `findPlace(code)`                          | `Places::find($code)`                            |
+| `listPlaces`      | Parent code, or nothing → the places directly below           | `listPlaces(parentCode?)`                  | `Places::list($parentCode)`                      |
+| `searchPlaces`    | Name text → places whose name contains it, best match first   | `searchPlaces(text, options?)`             | `Places::search($text, $level, $within)`         |
+| `formatPlace`     | Code → the name and its parents in one line                   | `formatPlace(code)`                        | `Places::format($code)`                          |
+| `locatePlace`     | Code → latitude, longitude and area in km2                    | `locatePlace(code)`                        | `Places::locate($code)`                          |
+| `nearestPlace`    | Latitude, longitude, level → the place whose point is nearest | `nearestPlace(latitude, longitude, level)` | `Places::nearest($latitude, $longitude, $level)` |
+| `distanceBetween` | Two codes → the distance between their points in km           | `distanceBetween(codeA, codeB)`            | `Places::distance($codeA, $codeB)`               |
 
 `searchPlaces` options are `{ level?, within? }`. PHP takes them as the typed arguments `$level`
 (a `PlaceLevel`) and `$within` (a code): `level` keeps one level, `within` keeps the places below a
 code.
+
+`locatePlace` returns `{ latitude, longitude, areaKm2 }` (PHP: a `PlaceLocation` with the same
+three properties). `nearestPlace` returns what `findPlace` returns.
 
 A place is `{ code, level, name }`; `findPlace` and `searchPlaces` add `parents`, the chain from
 the region down to its direct parent. `level` is `region`, `district`, `commune` or `fokontany`.
@@ -60,6 +66,23 @@ the region down to its direct parent. `level` is `region`, `district`, `commune`
    joined by `pathSeparator` (in `data.yaml`): `Antananarivo Avaradrano, Analamanga`. Its errors
    are those of `findPlace`.
 
+10. **Points and areas.** Every place has one point and one area, from the COD-AB points and areas
+    (`geo` in `data.yaml`): latitude and longitude in degrees rounded half up to 5 decimals (about
+    1 m), area in km2 rounded half up to 2 decimals. The point is the one the dataset publishes for
+    the place; it is a reference point, not a proof that the place contains it.
+11. **`locatePlace`** reads the code the way `findPlace` does and has its errors.
+12. **`distanceBetween`** reads both codes the way `findPlace` does. The distance is the great
+    circle (haversine) distance between the two points on a sphere of radius `earth.radiusKm`,
+    in km, rounded half up to `earth.distanceDecimals` decimals. The same place is `0`.
+13. **`nearestPlace`** returns the place of the given `level` whose point is nearest to the given
+    point, by the distance of rule 12 before rounding; a tie goes to the lower code. It answers
+    "nearest point", not "contains": near a boundary the place that contains the point can be
+    another one. Boundaries are not part of this version. Checks, in this order: latitude and
+    longitude must be finite numbers and `level` text, else `INVALID_TYPE`; `level` must be one
+    of the four, else `INVALID_FORMAT`; latitude within -90 to 90 and longitude within -180 to
+    180, else `OUT_OF_RANGE`; and the point inside `bounds` (whole degrees around Madagascar),
+    else `OUT_OF_RANGE`, so a point in Paris is never given a Malagasy place.
+
 ## Errors
 
 | Input                                                 | Code             |
@@ -67,6 +90,7 @@ the region down to its direct parent. `level` is `region`, `district`, `commune`
 | Not text (and not nothing, for `listPlaces`)          | `INVALID_TYPE`   |
 | Empty, too long, wrong shape, unknown level or option | `INVALID_FORMAT` |
 | Well formed code that is not in the list              | `UNKNOWN_PLACE`  |
+| Latitude or longitude out of range, or outside bounds | `OUT_OF_RANGE`   |
 
 ## Sources
 
@@ -74,6 +98,13 @@ the region down to its direct parent. `level` is `region`, `district`, `commune`
   (24 regions, 120 districts, 1 645 communes, 17 465 fokontany, checked 2026-12-03). It is a UN
   humanitarian reference dataset, not a list published by the Malagasy government: the module
   never calls it "official".
+
+## Recorded decisions
+
+- 2026-12-03: coordinates and areas come from the COD-AB v01 points and area columns, kept to 5 and
+  2 decimals. `bounds` is the extent of all points (latitude -25.6 to -12.0, longitude 43.2 to 50.5)
+  rounded out to whole degrees. Distances use a sphere of the mean Earth radius 6371.0088 km.
+  Boundary shapes, region capitals and the old provinces (faritany) are left for a later version.
 
 ## Recorded disagreements
 

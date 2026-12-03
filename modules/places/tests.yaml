@@ -1679,3 +1679,178 @@
   input: 7
   error: INVALID_TYPE
   note: not text
+
+- fn: locatePlace
+  input: 'MG11'
+  expected: { latitude: -18.42513, longitude: 47.42324, areaKm2: 17359.75 }
+  note: a region
+- fn: locatePlace
+  input: 'MG11102'
+  expected: { latitude: -18.90155, longitude: 47.62569, areaKm2: 581.88 }
+  note: a district
+- fn: locatePlace
+  input: 'MG11102430'
+  expected: { latitude: -19.06542, longitude: 47.67948, areaKm2: 130.65 }
+  note: a commune
+- fn: locatePlace
+  input: 'MG11102430001'
+  expected: { latitude: -19.05431, longitude: 47.65332, areaKm2: 9.48 }
+  note: a fokontany
+- fn: locatePlace
+  input: 'mg11102'
+  expected: { latitude: -18.90155, longitude: 47.62569, areaKm2: 581.88 }
+  note: lower case is read like findPlace
+- fn: locatePlace
+  input: 'xyz'
+  error: INVALID_FORMAT
+  note: not a code
+- fn: locatePlace
+  input: 'MG99'
+  error: UNKNOWN_PLACE
+  note: well formed but unknown
+- fn: locatePlace
+  input: 11102
+  error: INVALID_TYPE
+  note: a code is text
+- fn: distanceBetween
+  input: 'MG11102'
+  args: ['MG11102']
+  expected: 0.0
+  note: the same place is 0 km away
+- fn: distanceBetween
+  input: 'MG11102'
+  args: ['MG12']
+  expected: 123.511
+  note: a district and a region
+- fn: distanceBetween
+  input: 'MG11102430001'
+  args: ['MG11102430']
+  expected: 3.014
+  note: a fokontany and its commune
+- fn: distanceBetween
+  input: 'mg11102'
+  args: [' MG13 ']
+  expected: 85.405
+  note: codes are read like findPlace
+- fn: distanceBetween
+  input: 'MG11102'
+  args: ['MG99']
+  error: UNKNOWN_PLACE
+  note: the second code is checked too
+- fn: distanceBetween
+  input: 'xyz'
+  args: ['MG11']
+  error: INVALID_FORMAT
+  note: a badly written code
+- fn: distanceBetween
+  input: 11102
+  args: ['MG11']
+  error: INVALID_TYPE
+  note: a code is text
+- fn: nearestPlace
+  input: -18.9
+  args: [47.52, 'region']
+  expected: { code: 'MG11', level: 'region', name: 'Analamanga', parents: [] }
+  note: Antananarivo is in Analamanga
+- fn: nearestPlace
+  input: -18.9
+  args: [47.52, 'district']
+  expected:
+    {
+      code: 'MG11118',
+      level: 'district',
+      name: '1er Arrondissement',
+      parents: [{ code: 'MG11', level: 'region', name: 'Analamanga' }],
+    }
+  note: the nearest district centre
+- fn: nearestPlace
+  input: -18.9
+  args: [47.52, 'commune']
+  expected:
+    {
+      code: 'MG11118001',
+      level: 'commune',
+      name: '1er Arrondissement',
+      parents:
+        [
+          { code: 'MG11', level: 'region', name: 'Analamanga' },
+          { code: 'MG11118', level: 'district', name: '1er Arrondissement' },
+        ],
+    }
+  note: the nearest commune centre
+- fn: nearestPlace
+  input: -18.9
+  args: [47.52, 'fokontany']
+  expected:
+    {
+      code: 'MG11120001014',
+      level: 'fokontany',
+      name: 'Antanimena',
+      parents:
+        [
+          { code: 'MG11', level: 'region', name: 'Analamanga' },
+          { code: 'MG11120', level: 'district', name: '3e Arrondissement' },
+          { code: 'MG11120001', level: 'commune', name: '3e Arrondissement' },
+        ],
+    }
+  note: the nearest fokontany centre
+- fn: nearestPlace
+  input: -12.28
+  args: [49.29, 'region']
+  expected: { code: 'MG71', level: 'region', name: 'Diana', parents: [] }
+  note: the north
+- fn: nearestPlace
+  input: -25.03
+  args: [46.99, 'region']
+  expected: { code: 'MG53', level: 'region', name: 'Anosy', parents: [] }
+  note: the south
+- fn: nearestPlace
+  input: -19.06542
+  args: [47.67948, 'commune']
+  expected:
+    {
+      code: 'MG11102430',
+      level: 'commune',
+      name: 'Ankadinandriana',
+      parents:
+        [
+          { code: 'MG11', level: 'region', name: 'Analamanga' },
+          { code: 'MG11102', level: 'district', name: 'Antananarivo Avaradrano' },
+        ],
+    }
+  note: the centre of a commune is nearest to that commune
+- fn: nearestPlace
+  input: 91
+  args: [47.5, 'region']
+  error: OUT_OF_RANGE
+  note: latitude is at most 90
+- fn: nearestPlace
+  input: -18.9
+  args: [181, 'region']
+  error: OUT_OF_RANGE
+  note: longitude is at most 180
+- fn: nearestPlace
+  input: 48.85
+  args: [2.35, 'region']
+  error: OUT_OF_RANGE
+  note: Paris is outside Madagascar
+- fn: nearestPlace
+  input: -18.9
+  args: [47.5, 'town']
+  error: INVALID_FORMAT
+  note: unknown level
+- fn: nearestPlace
+  input: 'x'
+  args: [47.5, 'region']
+  error: INVALID_TYPE
+  note: latitude is a number
+- fn: nearestPlace
+  input: -18.9
+  args: ['x', 'region']
+  error: INVALID_TYPE
+  note: longitude is a number
+- fn: nearestPlace
+  input: -18.9
+  args: [47.5, 7]
+  error: INVALID_TYPE
+  note: level is text
