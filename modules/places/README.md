@@ -65,7 +65,6 @@ the region down to its direct parent. `level` is `region`, `district`, `commune`
 9. **`formatPlace`** writes the name of the place, then the name of each parent up to the region,
    joined by `pathSeparator` (in `data.yaml`): `Antananarivo Avaradrano, Analamanga`. Its errors
    are those of `findPlace`.
-
 10. **Points and areas.** Every place has one point and one area, from the COD-AB points and areas
     (`geo` in `data.yaml`): latitude and longitude in degrees rounded half up to 5 decimals (about
     1 m), area in km2 rounded half up to 2 decimals. The point is the one the dataset publishes for
@@ -99,13 +98,6 @@ the region down to its direct parent. `level` is `region`, `district`, `commune`
   humanitarian reference dataset, not a list published by the Malagasy government: the module
   never calls it "official".
 
-## Recorded decisions
-
-- 2026-12-03: coordinates and areas come from the COD-AB v01 points and area columns, kept to 5 and
-  2 decimals. `bounds` is the extent of all points (latitude -25.6 to -12.0, longitude 43.2 to 50.5)
-  rounded out to whole degrees. Distances use a sphere of the mean Earth radius 6371.0088 km.
-  Boundary shapes, region capitals and the old provinces (faritany) are left for a later version.
-
 ## Recorded disagreements
 
 - The dataset notes that levels 2 to 4 may have changed since its last review (March 2024).
@@ -120,6 +112,10 @@ the region down to its direct parent. `level` is `region`, `district`, `commune`
 
 ## Recorded decisions
 
+- 2026-12-03: coordinates and areas come from the COD-AB v01 points and area columns, kept to 5 and
+  2 decimals. `bounds` is the extent of all points (latitude -25.6 to -12.0, longitude 43.2 to 50.5)
+  rounded out to whole degrees. Distances use a sphere of the mean Earth radius 6371.0088 km.
+  Boundary shapes, region capitals and the old provinces (faritany) are left for a later version.
 - 2026-12-03, project lead: COD-AB is the reference and stays the only data source. Names, not
   codes, are what a form shows and stores; the code is kept because 337 fokontany are called
   `Tanambao` and the code is the only way to tell them apart. An official list from INSTAT or
